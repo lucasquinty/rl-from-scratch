@@ -1,0 +1,9 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+results/
+wandb/
+.env
+# supervisor code, not mine
+supervisor_ppo/

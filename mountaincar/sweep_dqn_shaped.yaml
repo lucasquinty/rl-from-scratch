@@ -1,0 +1,29 @@
+# wandb sweep for the shaped DQN on MountainCar
+# launch it from the mountaincar folder :
+#   wandb sweep sweep_dqn_shaped.yaml
+#   wandb agent <the id printed by the line above>
+program: mountaincar_dqn_shaped.py
+method: bayes
+metric:
+  name: eval_mean_return
+  goal: maximize
+parameters:
+  lr:
+    values: [0.0003, 0.001, 0.003]
+  gamma:
+    values: [0.98, 0.99, 0.999]
+  # the one that matters most : how loud the shaping is next to the -1 of the environment
+  shaping_coef:
+    values: [10, 50, 100, 300]
+  epsilon_decay:
+    values: [0.99, 0.995, 0.998]
+  batch_size:
+    values: [64, 128]
+  target_update:
+    values: [200, 500, 1000]
+  n_episodes:
+    value: 600
+  max_episode_steps:
+    value: 1000
+  use_shaping:
+    value: true
